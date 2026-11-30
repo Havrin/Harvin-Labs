@@ -1,23 +1,29 @@
 /* ==========================================================================
    Harvin Labs — Static DE / EN Language Switch
-   Priority: ?lang=de|en -> saved preference -> browser language -> default EN
+   - Home page (index.html): live DE/EN copy + dynamic legal link targets.
+     Priority: ?lang=de|en -> saved preference -> browser language -> default EN
+   - Dedicated legal pages (/impressum.html, /datenschutz.html, /en/imprint.html,
+     /en/privacy.html): URL determines language; switcher links persist choice
+     on explicit click and preserve mapped section anchors.
    ========================================================================== */
 (function () {
   "use strict";
 
   var STORAGE_KEY = "harvin_labs_lang";
 
+  var HASH_MAP = {
+    "#fehlerberichte": { de: "#fehlerberichte", en: "#error-reports" },
+    "#error-reports": { de: "#fehlerberichte", en: "#error-reports" }
+  };
+
   var COPY = {
     en: {
       page_title_home: "The Midnight Pharmacy — Harvin Labs",
       page_desc_home:
         "The Midnight Pharmacy by Harvin Labs: a first-person pharmacy management and urban tycoon simulator for PC (Steam), playable solo or in 1–4 player co-op.",
-      page_title_impressum: "Legal Notice (Impressum) — Harvin Labs",
-      page_title_datenschutz: "Privacy Policy (Datenschutz) — Harvin Labs",
 
       nav_game: "The Midnight Pharmacy",
       nav_studio: "Studio",
-      nav_back: "← Back to Homepage",
 
       mp_band_label: "HARVIN LABS · RELEASE 01",
       mp_band_meta: "PC (STEAM) · SOLO & CO-OP (1–4)",
@@ -78,19 +84,16 @@
       ch_tiktok: "TikTok",
       ch_tiktok_meta: "Short Clips · Coming Soon",
 
-      footer_impressum: "Legal Notice (Impressum)",
-      footer_datenschutz: "Privacy Policy (Datenschutz)"
+      footer_impressum: "Legal Notice (Imprint)",
+      footer_datenschutz: "Privacy Policy"
     },
     de: {
       page_title_home: "The Midnight Pharmacy — Harvin Labs",
       page_desc_home:
         "The Midnight Pharmacy von Harvin Labs: First-Person-Apotheken-Management-Simulator für PC (Steam), spielbar solo oder im 1–4-Spieler-Koop.",
-      page_title_impressum: "Impressum — Harvin Labs",
-      page_title_datenschutz: "Datenschutzerklärung — Harvin Labs",
 
       nav_game: "The Midnight Pharmacy",
       nav_studio: "Studio",
-      nav_back: "← Zurück zur Startseite",
 
       mp_band_label: "HARVIN LABS · PRÄPARAT NR. 01",
       mp_band_meta: "PC (STEAM) · SOLO & KOOP (1–4)",
@@ -156,6 +159,49 @@
     }
   };
 
+  function saveLang(lang) {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, lang);
+    } catch (_) {}
+  }
+
+  function syncRouteSwitchLinks() {
+    var currentHash = window.location.hash || "";
+    var hashEntry = HASH_MAP[currentHash.toLowerCase()];
+    var links = document.querySelectorAll("a[data-lang-switch]");
+
+    for (var i = 0; i < links.length; i++) {
+      var link = links[i];
+      var targetLang = link.getAttribute("data-lang-switch");
+      var baseHref = link.getAttribute("data-base-href");
+      if (!baseHref) {
+        baseHref = (link.getAttribute("href") || "").split("#")[0];
+        link.setAttribute("data-base-href", baseHref);
+      }
+
+      var mappedHash = hashEntry && hashEntry[targetLang] ? hashEntry[targetLang] : "";
+      link.setAttribute("href", baseHref + mappedHash);
+    }
+  }
+
+  var fixedPageLang = document.documentElement.getAttribute("data-page-lang");
+  if (fixedPageLang === "de" || fixedPageLang === "en") {
+    document.documentElement.setAttribute("data-ui-lang", fixedPageLang);
+    syncRouteSwitchLinks();
+    window.addEventListener("hashchange", syncRouteSwitchLinks);
+
+    var routeLinks = document.querySelectorAll("a[data-lang-switch]");
+    for (var r = 0; r < routeLinks.length; r++) {
+      routeLinks[r].addEventListener("click", function () {
+        var nextLang = this.getAttribute("data-lang-switch");
+        if (nextLang === "de" || nextLang === "en") {
+          saveLang(nextLang);
+        }
+      });
+    }
+    return;
+  }
+
   function detectInitialLang() {
     try {
       var params = new URLSearchParams(window.location.search);
@@ -189,15 +235,21 @@
     return "en";
   }
 
+  function clearLangQueryParam() {
+    try {
+      var url = new URL(window.location.href);
+      if (url.searchParams.has("lang")) {
+        url.searchParams.delete("lang");
+        window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+      }
+    } catch (_) {}
+  }
+
   function applyLang(lang, persist) {
     var dict = COPY[lang] || COPY.en;
     var page = document.documentElement.getAttribute("data-page") || "home";
 
-    // Keep legal pages' <html lang="de"> accurate for German legal body copy,
-    // while updating UI chrome & home page lang cleanly.
-    if (page === "home") {
-      document.documentElement.lang = lang;
-    }
+    document.documentElement.lang = lang;
     document.documentElement.setAttribute("data-ui-lang", lang);
 
     var titleKey = "page_title_" + page;
@@ -220,28 +272,31 @@
       }
     }
 
-    var legalNotes = document.querySelectorAll("[data-legal-en-note]");
-    for (var j = 0; j < legalNotes.length; j++) {
-      legalNotes[j].hidden = lang !== "en";
+    var hrefAttr = "data-i18n-href-" + lang;
+    var hrefNodes = document.querySelectorAll("[" + hrefAttr + "]");
+    for (var h = 0; h < hrefNodes.length; h++) {
+      var nextHref = hrefNodes[h].getAttribute(hrefAttr);
+      if (nextHref) {
+        hrefNodes[h].setAttribute("href", nextHref);
+      }
     }
 
-    var buttons = document.querySelectorAll("[data-lang-switch]");
+    var buttons = document.querySelectorAll("button[data-lang-switch]");
     for (var k = 0; k < buttons.length; k++) {
       var btnLang = buttons[k].getAttribute("data-lang-switch");
       buttons[k].setAttribute("aria-pressed", btnLang === lang ? "true" : "false");
     }
 
     if (persist) {
-      try {
-        window.localStorage.setItem(STORAGE_KEY, lang);
-      } catch (_) {}
+      saveLang(lang);
+      clearLangQueryParam();
     }
   }
 
   var currentLang = detectInitialLang();
   applyLang(currentLang, false);
 
-  var buttons = document.querySelectorAll("[data-lang-switch]");
+  var buttons = document.querySelectorAll("button[data-lang-switch]");
   for (var i = 0; i < buttons.length; i++) {
     buttons[i].addEventListener("click", function () {
       var nextLang = this.getAttribute("data-lang-switch");

@@ -223,6 +223,8 @@ a {
 
 .lang-btn {
   appearance: none;
+  display: inline-block;
+  line-height: 1.25;
   background: transparent;
   border: 1px solid transparent;
   border-radius: 2px;
@@ -239,18 +241,25 @@ a {
     transform var(--dur-fast) var(--ease-out);
 }
 
-.lang-btn:hover {
+button.lang-btn:hover,
+a.lang-btn:hover {
   color: var(--hl-ink);
 }
 
-.lang-btn:active {
+button.lang-btn:active,
+a.lang-btn:active {
   transform: scale(0.97);
 }
 
-.lang-btn[aria-pressed="true"] {
+.lang-btn[aria-pressed="true"],
+.lang-btn[aria-current="page"] {
   color: var(--hl-ink);
   border-color: var(--hl-hairline-strong);
   background-color: var(--hl-surface);
+}
+
+span.lang-btn[aria-current="page"] {
+  cursor: default;
 }
 
 .lang-sep {
@@ -982,6 +991,10 @@ a {
   margin: 2.25rem 0 0.75rem;
 }
 
+.legal-article [id] {
+  scroll-margin-top: 84px;
+}
+
 .legal-article p,
 .legal-article li {
   color: var(--hl-ink-secondary);
@@ -1113,7 +1126,8 @@ a {
   }
 
   .mp-relabel-btn:active,
-  .lang-btn:active {
+  button.lang-btn:active,
+  a.lang-btn:active {
     transform: none;
   }
 }

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de" data-page="datenschutz">
+<html lang="de" data-page="datenschutz" data-page-lang="de">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -12,7 +12,7 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a href="index.html" class="brand-link" aria-label="Harvin Labs">
+      <a href="index.html?lang=de" class="brand-link" aria-label="Harvin Labs">
         <img src="assets/img/logo-icon.svg" alt="" class="brand-mark" width="28" height="28" />
         <span class="brand-text">
           <span class="brand-name">HARVIN</span>
@@ -21,15 +21,15 @@
       </a>
 
       <div class="header-controls">
-        <nav class="site-nav" aria-label="Primary navigation">
-          <a href="index.html#the-midnight-pharmacy" data-i18n="nav_game">The Midnight Pharmacy</a>
-          <a href="index.html#studio" data-i18n="nav_studio">Studio</a>
+        <nav class="site-nav" aria-label="Hauptnavigation">
+          <a href="index.html?lang=de#the-midnight-pharmacy">The Midnight Pharmacy</a>
+          <a href="index.html?lang=de#studio">Studio</a>
         </nav>
 
-        <div class="lang-switch" role="group" aria-label="Language">
-          <button type="button" class="lang-btn" data-lang-switch="de" aria-pressed="true">DE</button>
+        <div class="lang-switch" role="group" aria-label="Sprache">
+          <span class="lang-btn" aria-current="page">DE</span>
           <span class="lang-sep" aria-hidden="true">/</span>
-          <button type="button" class="lang-btn" data-lang-switch="en" aria-pressed="false">EN</button>
+          <a href="en/privacy.html" class="lang-btn" data-lang-switch="en" hreflang="en">EN</a>
         </div>
       </div>
     </div>
@@ -38,14 +38,10 @@
   <main class="legal-main">
     <div class="container">
       <article class="legal-article">
-        <a href="index.html" class="back-link" data-i18n="nav_back">← Zurück zur Startseite</a>
+        <a href="index.html?lang=de" class="back-link">← Zurück zur Startseite</a>
         <p class="eyebrow">Datenschutz (DSGVO)</p>
         <h1>Datenschutzerklärung</h1>
         <p class="legal-meta">Stand: <span class="placeholder-mark">[DATUM EINFÜGEN, z. B. November 2026]</span> · Informationen gemäß Art. 13 DSGVO</p>
-
-        <p class="legal-lang-note" data-legal-en-note hidden>
-          This Privacy Policy (Datenschutzerklärung) is provided in German in accordance with GDPR (Art. 13 DSGVO).
-        </p>
 
         <h2>1. Verantwortlicher</h2>
         <p>
@@ -143,9 +139,9 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <span>© 2026 Harvin Labs</span>
-      <nav class="footer-links" aria-label="Legal navigation">
-        <a href="impressum.html" data-i18n="footer_impressum">Impressum</a>
-        <a href="datenschutz.html" aria-current="page" data-i18n="footer_datenschutz">Datenschutz</a>
+      <nav class="footer-links" aria-label="Rechtliches">
+        <a href="impressum.html">Impressum</a>
+        <a href="datenschutz.html" aria-current="page">Datenschutz</a>
       </nav>
     </div>
   </footer>
