@@ -661,45 +661,6 @@ span.lang-btn[aria-current="page"] {
   transform: rotate(26deg);
 }
 
-.mp-media-placeholder {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: clamp(1.5rem, 4vw, 3rem);
-  background-color: #20292f;
-  background-image:
-    linear-gradient(to right, rgba(240, 236, 224, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(240, 236, 224, 0.04) 1px, transparent 1px);
-  background-size: 32px 32px;
-  color: var(--mp-card);
-}
-
-.mp-media-placeholder-title {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(1.15rem, 2.2vw, 1.5rem);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  margin: 0 0 0.5rem;
-}
-
-.mp-media-placeholder p {
-  font-family: var(--font-receipt);
-  font-size: 0.86rem;
-  color: rgba(240, 236, 224, 0.78);
-  max-width: 54ch;
-  margin: 0;
-}
-
-.mp-media-placeholder code {
-  color: var(--mp-relabel-lit);
-  font-family: var(--font-receipt);
-}
-
 /* Editorial Feature Ledger (Index-Card Ruled — ZERO Card Grid) */
 .mp-ledger-section {
   padding-bottom: clamp(3rem, 6vw, 4.75rem);
